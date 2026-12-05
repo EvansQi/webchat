@@ -81,6 +81,28 @@ npm run backend:dev    # API :3080
 npm run frontend:dev   # Vite :3090，代理 /api 到 3080
 ```
 
+### Windows 桌面快捷方式
+
+仓库自带两个 PowerShell 脚本：
+
+- `scripts/start-webchat.ps1`：检查 MongoDB；后端已在运行就直接打开浏览器，否则以隐藏窗口启动后端。不会停止任何进程。
+- `scripts/restart-webchat.ps1`：前端重新构建后使用；只停止监听 3080 且命令行确认为 LibreChat 的 node 进程，然后重新启动。
+
+创建桌面快捷方式（PowerShell）：
+
+```powershell
+$repo = "C:\path\to\webchat"
+$desktop = [Environment]::GetFolderPath('Desktop')
+$ws = New-Object -ComObject WScript.Shell
+$lnk = $ws.CreateShortcut((Join-Path $desktop 'WebChat.lnk'))
+$lnk.TargetPath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
+$lnk.Arguments = '-NoProfile -WindowStyle Hidden -File "' + $repo + '\scripts\start-webchat.ps1"'
+$lnk.WorkingDirectory = $repo
+$lnk.IconLocation = (Join-Path $repo 'client\public\assets\webchat.ico') + ',0'
+$lnk.Description = '启动 WebChat (LibreChat)'
+$lnk.Save()
+```
+
 ### Docker
 
 ```bash
