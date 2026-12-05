@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
+import { request } from 'librechat-data-provider';
 import {
   Input,
   Switch,
@@ -10,7 +11,6 @@ import {
   OGDialogHeader,
   OGDialogContent,
 } from '@librechat/client';
-import { request } from 'librechat-data-provider';
 import { useLocalize } from '~/hooks';
 
 interface QuickProviderDialogProps {
@@ -68,7 +68,12 @@ export default function QuickProviderDialog({ open, onOpenChange }: QuickProvide
     event.preventDefault();
     setError(null);
 
-    if (!draft.name.trim() || !draft.baseURL.trim() || !draft.apiKey.trim() || models.length === 0) {
+    if (
+      !draft.name.trim() ||
+      !draft.baseURL.trim() ||
+      !draft.apiKey.trim() ||
+      models.length === 0
+    ) {
       setError(localize('com_ui_quick_provider_required'));
       return;
     }
@@ -140,7 +145,9 @@ export default function QuickProviderDialog({ open, onOpenChange }: QuickProvide
           </label>
 
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-text-secondary">{localize('com_ui_quick_provider_protocol')}</span>
+            <span className="text-text-secondary">
+              {localize('com_ui_quick_provider_protocol')}
+            </span>
             <select
               value={draft.protocol}
               onChange={(e) => set('protocol', e.target.value as Protocol)}
@@ -152,7 +159,9 @@ export default function QuickProviderDialog({ open, onOpenChange }: QuickProvide
           </label>
 
           <label className="flex flex-col gap-1 text-sm">
-            <span className="text-text-secondary">{localize('com_ui_quick_provider_base_url')}</span>
+            <span className="text-text-secondary">
+              {localize('com_ui_quick_provider_base_url')}
+            </span>
             <Input
               value={draft.baseURL}
               onChange={(e) => set('baseURL', e.target.value)}

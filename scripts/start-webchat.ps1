@@ -133,6 +133,13 @@ Write-Status 'Starting backend...'
 $env:PORT = [string]$Port
 $stdoutLog = Join-Path $logDir 'backend.out.log'
 $stderrLog = Join-Path $logDir 'backend.err.log'
+$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
+foreach ($logFile in @($stdoutLog, $stderrLog)) {
+  if (Test-Path -LiteralPath $logFile) {
+    $archive = '{0}.{1}.log' -f $logFile, $stamp
+    Move-Item -LiteralPath $logFile -Destination $archive -Force
+  }
+}
 $npm = Get-Command npm.cmd -ErrorAction SilentlyContinue
 if (-not $npm) { $npm = Get-Command npm -ErrorAction SilentlyContinue }
 if (-not $npm) {

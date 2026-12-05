@@ -15,10 +15,10 @@ import { ModelSelectorChatProvider } from './ModelSelectorChatContext';
 import { getSelectedIcon, getDisplayValue } from './utils';
 import { activateCatalog } from '~/hooks/useCatalogWarmup';
 import QuickProviderDialog from './QuickProviderDialog';
+import { useAuthContext, useLocalize } from '~/hooks';
 import { CustomMenu as Menu } from './CustomMenu';
 import { isModelSelectorShown } from './shown';
 import DialogManager from './DialogManager';
-import { useAuthContext, useLocalize } from '~/hooks';
 
 function activateSelectorCatalogs(open: boolean) {
   if (!open) return;
@@ -110,7 +110,7 @@ export function ModelSelectorContent({
         field
           ? 'border-border-light bg-presentation text-text-primary hover:bg-surface-active-alt rounded-theme-control flex h-9 w-full max-w-full items-center gap-2 border px-3 py-2 text-sm'
           : compact
-            ? 'border-border-light bg-presentation text-text-primary hover:bg-surface-active-alt rounded-theme-control flex h-theme-button-compact max-w-full items-center gap-1.5 border px-2 text-xs'
+            ? 'border-border-light bg-presentation text-text-primary hover:bg-surface-active-alt rounded-theme-control h-theme-button-compact flex max-w-full items-center gap-1.5 border px-2 text-xs'
             : 'border-border-light bg-presentation text-text-primary hover:bg-surface-active-alt rounded-theme-control flex h-9 max-w-full items-center gap-2 border px-3 py-2 text-sm'
       }
       aria-labelledby={labelledBy}
@@ -184,7 +184,7 @@ export function ModelSelectorContent({
           <div className="border-border-light mt-1 border-t pt-1">
             <button
               type="button"
-              className="text-text-secondary hover:bg-surface-hover hover:text-text-primary flex w-full items-center gap-2 rounded-theme-control px-3 py-2 text-start text-sm"
+              className="text-text-secondary hover:bg-surface-hover hover:text-text-primary rounded-theme-control flex w-full items-center gap-2 px-3 py-2 text-start text-sm"
               onClick={() => setQuickOpen(true)}
             >
               <Plus className="icon-sm" aria-hidden="true" />

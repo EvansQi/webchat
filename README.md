@@ -136,6 +136,31 @@ endpoints:
 
 然后把 `MY_PROVIDER_API_KEY` 写进 `.env`。也可以登录管理员账号后，在模型下拉底部使用「添加模型 / API Key」直接添加。
 
+## MCP 工具（可选）
+
+在 `librechat.yaml` 的 `mcpServers` 下可以挂 MCP 服务器。常用的两个：
+
+```yaml
+mcpServers:
+  playwright:
+    type: stdio
+    command: npx
+    args: ['-y', '@playwright/mcp@latest', '--headless', '--isolated']
+    timeout: 120000
+  github:
+    type: streamable-http
+    url: 'https://api.githubcopilot.com/mcp/'
+    # GitHub 远程 MCP 会声明 OAuth；使用 PAT 时必须显式关闭自动探测
+    requiresOAuth: false
+    headers:
+      Authorization: 'Bearer ${GITHUB_MCP_TOKEN}'
+    timeout: 120000
+```
+
+- Playwright MCP 提供导航、点击、输入、截图等浏览器工具
+- GitHub MCP 使用 PAT：在 `.env` 填 `GITHUB_MCP_TOKEN=...`，然后在对话里选择 `github` 服务器
+- 在输入框 `+` 的 **MCP Servers** 中选择服务器，或在 Agent Builder 里挂载
+
 ## 安全与隐私
 
 本仓库**不包含**任何个人密钥、对话数据或运行时数据：
